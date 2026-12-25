@@ -227,7 +227,17 @@ Number of unique branches: 82
 ```
 
 ## Use .groupby() to analyze subsets of data
-A reasonable question to ask of the library usage data might be to see which branch library has seen the most checkouts over this ten + year period. We can use `.groupby()` to create subsets of data based on the values in specific columns. For example, let's group our data by branch name, and then look at the `ytd` column to see which branch has the highest usage. `.groupby()` takes a column name as its argument and then for each group we can sum the `ytd` columns using `.sum()`.
+The checkout data contains multiple rows for each branch. To see which rows
+belong to one branch, group by `branch` and inspect the Albany Park group:
+
+```python
+by_branch = df.groupby('branch')
+by_branch.get_group('Albany Park')[['branch', 'ytd']].head()
+```
+
+Grouping leaves the original DataFrame intact. Selecting `['ytd']` tells pandas
+which column to use within each group. Calling `.sum()` then adds the values
+from that column within each branch, giving one checkout total per branch.
 
 ```python
 df.groupby('branch')['ytd'].sum()
