@@ -358,14 +358,13 @@ dtypes: datetime64[ns](1), float64(1), int64(2), object(5)
 memory usage: 812.7+ KB
 ```
 
-That worked! Now, we can make the datetime column the index of our DataFrame. In the Pandas episode we looked at Pandas default numerical index, but we can also use `.set_index()` to declare a specific column as the index of our DataFrame. Using a datetime index will make it easier for us to plot the DataFrame over time. The first parameter of `.set_index()` is the column name and the `inplace=True` parameter allows us to modify the DataFrame without assigning it to a new variable.
-
+Use `.set_index()` to make the `date` column the index.
+This lets you plot the circulation data over time. Assign the returned DataFrame
+back to `df_long` so the following examples use the date index.
 
 ``` python
-df_long.set_index('date', inplace=True)
+df_long = df_long.set_index('date')
 ```
-
-If we look at the data again, we will see our index will be set to date.
 
 Let's save `df_long` to use in the next episode. 
 
