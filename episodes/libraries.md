@@ -38,19 +38,25 @@ A *Python library* is a collection of files (called *modules*) that contains fun
 
 ## You must import a library or module before using it.
 
-Use `import` to load a library into a program's memory. Then you can refer to things from the library as `library_name.function`. Let's import and use the `string` library to generate a list of lowercase ASCII letters and to change the case of a text string:
+Use `import` to load a library into a program's memory. Then you can refer to
+objects from the library (such as functions, strings, or numbers) as
+`library_name.object`. Let's import the `string` library to change the case of
+a text string using a function and to access a predefined string of lowercase
+ASCII letters:
 
 
 ```python
 import string
 
-print(f'The lower ascii letters are {string.ascii_lowercase}')
+# Use an imported function
 print(string.capwords('capitalise this sentence please.'))
+# Imported objects can also be strings, numbers, or other values
+print(f'The lower ascii letters are {string.ascii_lowercase}')
 ```
 
 ```output
-The lower ascii letters are abcdefghijklmnopqrstuvwxyz
 Capitalise This Sentence Please.
+The lower ascii letters are abcdefghijklmnopqrstuvwxyz
 ```
 
 :::::::::::::::::::::::::::::::::::::::::  callout

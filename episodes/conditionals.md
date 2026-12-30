@@ -26,11 +26,11 @@ An `if` statement is a *conditional* statement that controls whether a block of 
 
 ```python
 checkouts = 11
-if checkouts > 10.0:
+if checkouts > 10:
     print(f'{checkouts} is over the limit.')
 
 checkouts = 8
-if checkouts > 10.0:
+if checkouts > 10:
     print(f'{checkouts} is over the limit.')
 ```
 
@@ -45,7 +45,7 @@ There is not much of a point using a conditional when we know the value (as abov
 ```python
 checkouts = [0, 3, 10, 12, 22]
 for checkout in checkouts:
-    if checkout > 10.0:
+    if checkout > 10:
         print(f'{checkout} is over the limit.')
 ```
 
@@ -60,7 +60,7 @@ An `else` statement can be used following `if` to allow us to specify an alterna
 
 ```python
 for checkout in checkouts:
-    if checkout > 10.0:
+    if checkout > 10:
         print(f'{checkout} is over the limit.')
     else:
         print(f'{checkout} is under the limit.')
@@ -128,7 +128,7 @@ You can use `elif` (short for "else if") to provide several alternative choices,
 
 ```python
 for checkout in checkouts:
-    if checkout > 10.0:
+    if checkout > 10:
         print(f'*Warning*: {checkout} is over the limit.')
     elif checkout == 10:
         print(f'{checkout} is at the exact limit.')
