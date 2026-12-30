@@ -369,9 +369,17 @@ A variable in Python is analogous to a sticky note with a name written on it: as
 
 ## Swapping Values
 
-Draw a table showing the values of the variables in this program
-after each statement is executed.
+On a piece of paper (or in a scratch document), draw a simple table to track
+the values of the variables in this program after each statement is executed
+(for example, with columns for the statement, `x`, `y`, and `swap`, starting
+as shown below).
 In simple terms, what do the last three lines of this program do?
+
+| Statement | `x` | `y` | `swap` |
+| --- | --- | --- | --- |
+| `x = 1.0` | `1.0` | — | — |
+| `y = 3.0` | `1.0` | `3.0` | — |
+| ... | ... | ... | ... |
 
 ```python
 x = 1.0
@@ -385,11 +393,13 @@ y = swap
 
 ## Solution
 
-```
-swap = x  #  x = 1.0 y = 3.0 swap = 1.0
-x = y     #  x = 3.0 y = 3.0 swap = 1.0
-y = swap  #  x = 3.0 y = 1.0 swap = 1.0
-```
+| Statement | `x` | `y` | `swap` |
+| --- | --- | --- | --- |
+| `x = 1.0` | `1.0` | — | — |
+| `y = 3.0` | `1.0` | `3.0` | — |
+| `swap = x` | `1.0` | `3.0` | `1.0` |
+| `x = y` | `3.0` | `3.0` | `1.0` |
+| `y = swap` | `3.0` | `1.0` | `1.0` |
 
 These three lines exchange the values in `x` and `y` using the `swap`
 variable for temporary storage. This is a fairly common programming idiom.

@@ -203,13 +203,39 @@ uptown['circulation'].plot(title='Uptown Circulation',
 ## Use Plotly for interactive plots 
 
 Let’s switch back to the full DataFrame in `df_long` and use another
-plotting package in Python called Plotly. 
+plotting package in Python called Plotly.
+
+::: callout
+
+## Installing Plotly
+
+Plotly is not installed by default in every Python environment. If you are not
+using the workshop `carpentries` conda environment (or if
+`import plotly.express as px` raises a `ModuleNotFoundError`), install Plotly
+directly into your active JupyterLab kernel by running the following in a code
+cell:
+
+```python
+%pip install plotly
+```
+
+Alternatively, install it from your Miniforge terminal using conda before
+importing:
+
+```bash
+conda install -c conda-forge plotly
+```
+
+If JupyterLab still cannot find `plotly` after installation, restart the
+notebook kernel and re-run your imports.
+
+:::
 
 ```python
 import plotly.express as px
 ```
 
-Now we can visualize how circulation counts have changed over time for selected branches. This can be especially useful for identifying trends, seasonality, or data anomalies. We willfirst create a subset of our data to look at branches starting with the letter 'A'. Feel free to select different branches. After subsetting, we will sort our new DataFrame by date and then plot our data by date and circulation count.
+Now we can visualize how circulation counts have changed over time for selected branches. This can be especially useful for identifying trends, seasonality, or data anomalies. We will first create a subset of our data to look at branches starting with the letter 'A'. Feel free to select different branches. After subsetting, we will sort our new DataFrame by date and then plot our data by date and circulation count.
 
 ``` python
 # Creating a line plot for a few selected branches to avoid clutter
